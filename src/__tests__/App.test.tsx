@@ -37,7 +37,7 @@ describe('App', () => {
 
   it('renders home page', () => {
     renderApp();
-    expect(screen.getByText('Welcome to SKO Shop')).toBeInTheDocument();
+    expect(screen.getByText(/Discover Your/)).toBeInTheDocument();
   });
 
   it('renders header with navigation', () => {

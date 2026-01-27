@@ -11,61 +11,79 @@ export function CartItem({ item }: CartItemProps) {
   return (
     <div
       style={{
-        backgroundColor: 'rgb(248, 249, 250)',
-        borderBottom: '1px solid rgb(222, 226, 230)',
-        padding: '16px',
+        backgroundColor: '#FFFFFF',
+        borderBottom: '1px solid #F0EEEB',
+        padding: '24px',
         display: 'flex',
         alignItems: 'center',
-        gap: '16px',
+        gap: '24px',
       }}
     >
       <img
         src={item.product.image}
         alt={item.product.name}
         style={{
-          width: '80px',
-          height: '80px',
+          width: '100px',
+          height: '100px',
           objectFit: 'cover',
-          borderRadius: '4px',
+          borderRadius: '10px',
         }}
       />
       <div style={{ flex: 1 }}>
-        <span style={{ color: 'rgb(33, 37, 41)', fontWeight: 'bold', display: 'block' }}>
+        <span
+          style={{
+            color: '#1A1A1A',
+            fontWeight: '600',
+            display: 'block',
+            fontSize: '16px',
+            marginBottom: '4px',
+          }}
+        >
           {item.product.name}
         </span>
-        <span style={{ color: 'rgb(25, 135, 84)', display: 'block', marginTop: '4px' }}>
+        <span style={{ color: '#E07A5F', display: 'block', fontWeight: '600', fontSize: '15px' }}>
           ${item.product.price.toFixed(2)} each
         </span>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
         <button
           onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
           style={{
-            backgroundColor: '#6c757d',
-            color: 'white',
+            backgroundColor: '#F5F3F0',
+            color: '#1A1A1A',
             border: 'none',
-            width: '32px',
-            height: '32px',
-            borderRadius: '4px',
-            fontSize: '18px',
+            width: '36px',
+            height: '36px',
+            borderRadius: '8px',
+            fontSize: '16px',
+            fontWeight: '500',
           }}
           aria-label="Decrease quantity"
         >
           -
         </button>
-        <span style={{ color: 'rgb(33, 37, 41)', minWidth: '40px', textAlign: 'center' }}>
+        <span
+          style={{
+            color: '#1A1A1A',
+            minWidth: '44px',
+            textAlign: 'center',
+            fontSize: '15px',
+            fontWeight: '600',
+          }}
+        >
           {item.quantity}
         </span>
         <button
           onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
           style={{
-            backgroundColor: '#6c757d',
-            color: 'white',
+            backgroundColor: '#F5F3F0',
+            color: '#1A1A1A',
             border: 'none',
-            width: '32px',
-            height: '32px',
-            borderRadius: '4px',
-            fontSize: '18px',
+            width: '36px',
+            height: '36px',
+            borderRadius: '8px',
+            fontSize: '16px',
+            fontWeight: '500',
           }}
           aria-label="Increase quantity"
         >
@@ -73,19 +91,20 @@ export function CartItem({ item }: CartItemProps) {
         </button>
       </div>
       <div style={{ minWidth: '100px', textAlign: 'right' }}>
-        <span style={{ color: 'rgb(33, 37, 41)', fontWeight: 'bold' }}>
+        <span style={{ color: '#1A1A1A', fontWeight: '700', fontSize: '17px' }}>
           ${(item.product.price * item.quantity).toFixed(2)}
         </span>
       </div>
       <button
         onClick={() => removeFromCart(item.product.id)}
         style={{
-          backgroundColor: 'rgb(220, 53, 69)',
-          color: 'rgb(255,255,255)',
-          border: 'none',
-          padding: '8px 12px',
-          borderRadius: '4px',
-          fontSize: '14px',
+          backgroundColor: 'transparent',
+          color: '#C44536',
+          border: '1px solid #C44536',
+          padding: '8px 16px',
+          borderRadius: '6px',
+          fontSize: '13px',
+          fontWeight: '500',
         }}
       >
         Remove

@@ -20,16 +20,6 @@ export function SignUpPage() {
       return;
     }
 
-    if (password !== confirmPassword) {
-      setError('Passwords do not match');
-      return;
-    }
-
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters');
-      return;
-    }
-
     const success = signUp(email, password, name);
     if (success) {
       navigate('/');
@@ -38,123 +28,127 @@ export function SignUpPage() {
     }
   };
 
+  const inputStyle = {
+    width: '100%',
+    padding: '14px 16px',
+    border: '1px solid #E8E6E3',
+    borderRadius: '8px',
+    color: '#1A1A1A',
+    backgroundColor: '#FFFFFF',
+    fontSize: '15px',
+  };
+
+  const labelStyle = {
+    display: 'block',
+    color: '#1A1A1A',
+    marginBottom: '8px',
+    fontSize: '14px',
+    fontWeight: '500' as const,
+  };
+
   return (
-    <div style={{ backgroundColor: 'rgb(248, 249, 250)', minHeight: '100vh', padding: '60px 24px' }}>
+    <div style={{ backgroundColor: '#FAF9F7', minHeight: '100vh', padding: '80px 24px' }}>
       <form
         onSubmit={handleSubmit}
         style={{
-          backgroundColor: 'rgb(255, 255, 255)',
-          border: '1px solid rgb(206, 212, 218)',
-          boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-          padding: '40px',
-          borderRadius: '8px',
-          maxWidth: '400px',
+          backgroundColor: '#FFFFFF',
+          boxShadow: '0 8px 24px rgba(26, 26, 26, 0.08)',
+          padding: '48px',
+          borderRadius: '20px',
+          maxWidth: '420px',
           margin: '0 auto',
         }}
       >
-        <h1 style={{ color: 'rgb(52, 58, 64)', marginBottom: '32px', textAlign: 'center' }}>Create Account</h1>
+        <h1
+          style={{
+            fontFamily: '"Playfair Display", Georgia, serif',
+            color: '#1A1A1A',
+            marginBottom: '8px',
+            textAlign: 'center',
+            fontSize: '32px',
+            fontWeight: '600',
+          }}
+        >
+          Create Account
+        </h1>
+        <p style={{ color: '#9A9A9A', textAlign: 'center', marginBottom: '36px', fontSize: '15px' }}>
+          Join us and start shopping
+        </p>
         {error && (
           <div
             style={{
-              backgroundColor: '#f8d7da',
-              color: '#721c24',
-              padding: '12px',
-              borderRadius: '4px',
-              marginBottom: '20px',
-              border: '1px solid #f5c6cb',
+              backgroundColor: '#FEF2F2',
+              color: '#C44536',
+              padding: '14px 16px',
+              borderRadius: '8px',
+              marginBottom: '24px',
+              fontSize: '14px',
+              fontWeight: '500',
             }}
           >
             {error}
           </div>
         )}
         <div style={{ marginBottom: '20px' }}>
-          <label style={{ display: 'block', color: 'rgb(73, 80, 87)', marginBottom: '8px' }}>Name</label>
+          <label style={labelStyle}>Name</label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            style={{
-              width: '100%',
-              padding: '12px',
-              border: '1px solid #ced4da',
-              borderRadius: '4px',
-              color: 'rgb(73, 80, 87)',
-              backgroundColor: 'white',
-            }}
+            style={inputStyle}
           />
         </div>
         <div style={{ marginBottom: '20px' }}>
-          <label style={{ display: 'block', color: 'rgb(73, 80, 87)', marginBottom: '8px' }}>Email</label>
+          <label style={labelStyle}>Email</label>
           <input
             type="text"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email"
-            style={{
-              width: '100%',
-              padding: '12px',
-              borderColor: '#ced4da',
-              borderWidth: '1px',
-              borderStyle: 'solid',
-              borderRadius: '4px',
-              color: 'rgb(73, 80, 87)',
-              backgroundColor: 'white',
-            }}
+            placeholder="you@example.com"
+            style={inputStyle}
           />
         </div>
         <div style={{ marginBottom: '20px' }}>
-          <label style={{ display: 'block', color: 'rgb(73, 80, 87)', marginBottom: '8px' }}>Password</label>
+          <label style={labelStyle}>Password</label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Password"
-            style={{
-              width: '100%',
-              padding: '12px',
-              border: '1px solid #ced4da',
-              borderRadius: '4px',
-              color: 'rgb(73, 80, 87)',
-              backgroundColor: 'white',
-            }}
+            placeholder="At least 6 characters"
+            style={inputStyle}
           />
         </div>
-        <div style={{ marginBottom: '24px' }}>
-          <label style={{ display: 'block', color: 'rgb(73, 80, 87)', marginBottom: '8px' }}>Confirm Password</label>
+        <div style={{ marginBottom: '28px' }}>
+          <label style={labelStyle}>Confirm Password</label>
           <input
             type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            placeholder="Confirm password"
-            style={{
-              width: '100%',
-              padding: '12px',
-              border: '1px solid #ced4da',
-              borderRadius: '4px',
-              color: 'rgb(73, 80, 87)',
-              backgroundColor: 'white',
-            }}
+            placeholder="Confirm your password"
+            style={inputStyle}
           />
         </div>
         <button
           type="submit"
           style={{
-            backgroundColor: 'rgb(13, 110, 253)',
-            color: 'rgb(255, 255, 255)',
+            backgroundColor: '#E07A5F',
+            color: 'white',
             border: 'none',
-            padding: '14px',
-            borderRadius: '4px',
-            fontSize: '16px',
+            padding: '16px',
+            borderRadius: '8px',
+            fontSize: '15px',
+            fontWeight: '600',
             width: '100%',
-            marginBottom: '20px',
+            marginBottom: '24px',
+            letterSpacing: '0.3px',
           }}
         >
           Sign Up
         </button>
-        <p style={{ textAlign: 'center', color: '#6c757d' }}>
+        <p style={{ textAlign: 'center', color: '#6B6B6B', fontSize: '14px' }}>
           Already have an account?{' '}
-          <Link to="/signin" style={{ color: '#0d6efd' }}>
+          <Link to="/signin" style={{ color: '#E07A5F', fontWeight: '600' }}>
             Sign In
           </Link>
         </p>
