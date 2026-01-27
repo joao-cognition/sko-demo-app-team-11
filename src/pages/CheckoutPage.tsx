@@ -40,65 +40,129 @@ export function CheckoutPage() {
     return null;
   }
 
+  const inputStyle = {
+    width: '100%',
+    padding: '14px 16px',
+    border: '1px solid #E8E6E3',
+    borderRadius: '8px',
+    backgroundColor: '#FFFFFF',
+    color: '#1A1A1A',
+    fontSize: '15px',
+  };
+
+  const labelStyle = {
+    display: 'block',
+    color: '#1A1A1A',
+    marginBottom: '8px',
+    fontSize: '14px',
+    fontWeight: '500' as const,
+  };
+
   return (
-    <div style={{ backgroundColor: 'white', minHeight: '100vh', padding: '24px' }}>
-      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <h1 style={{ color: 'black', marginBottom: '32px' }}>Checkout</h1>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '32px' }}>
+    <div style={{ backgroundColor: '#FAF9F7', minHeight: '100vh', padding: '40px 32px' }}>
+      <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+        <h1
+          style={{
+            fontFamily: '"Playfair Display", Georgia, serif',
+            color: '#1A1A1A',
+            marginBottom: '40px',
+            fontSize: '36px',
+            fontWeight: '600',
+          }}
+        >
+          Checkout
+        </h1>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '40px' }}>
           <form onSubmit={handleSubmit}>
-            <div style={{ border: '1px solid #ccc', padding: '24px', borderRadius: '8px', marginBottom: '24px' }}>
-              <h2 style={{ color: '#333', marginBottom: '20px', fontSize: '20px' }}>Shipping Information</h2>
-              <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', color: '#495057', marginBottom: '4px' }}>Full Name</label>
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                padding: '32px',
+                borderRadius: '16px',
+                marginBottom: '24px',
+                boxShadow: '0 4px 12px rgba(26, 26, 26, 0.06)',
+              }}
+            >
+              <h2
+                style={{
+                  color: '#1A1A1A',
+                  marginBottom: '24px',
+                  fontSize: '18px',
+                  fontWeight: '600',
+                  letterSpacing: '-0.2px',
+                }}
+              >
+                Shipping Information
+              </h2>
+              <div style={{ marginBottom: '20px' }}>
+                <label style={labelStyle}>Full Name</label>
                 <input
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
                   required
-                  style={{ width: '100%', padding: '10px', border: '1px solid #ced4da', borderRadius: '4px', backgroundColor: 'white', color: '#495057' }}
+                  style={inputStyle}
                 />
               </div>
-              <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', color: '#495057', marginBottom: '4px' }}>Address</label>
+              <div style={{ marginBottom: '20px' }}>
+                <label style={labelStyle}>Address</label>
                 <input
                   type="text"
                   name="address"
                   value={formData.address}
                   onChange={handleInputChange}
                   required
-                  style={{ width: '100%', padding: '10px', border: '1px solid #ced4da', borderRadius: '4px', backgroundColor: 'white', color: '#495057' }}
+                  style={inputStyle}
                 />
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', color: '#495057', marginBottom: '4px' }}>City</label>
+                  <label style={labelStyle}>City</label>
                   <input
                     type="text"
                     name="city"
                     value={formData.city}
                     onChange={handleInputChange}
                     required
-                    style={{ width: '100%', padding: '10px', border: '1px solid #ced4da', borderRadius: '4px', backgroundColor: 'white', color: '#495057' }}
+                    style={inputStyle}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', color: '#495057', marginBottom: '4px' }}>ZIP Code</label>
+                  <label style={labelStyle}>ZIP Code</label>
                   <input
                     type="text"
                     name="zipCode"
                     value={formData.zipCode}
                     onChange={handleInputChange}
                     required
-                    style={{ width: '100%', padding: '10px', border: '1px solid #ced4da', borderRadius: '4px', backgroundColor: 'white', color: '#495057' }}
+                    style={inputStyle}
                   />
                 </div>
               </div>
             </div>
-            <div style={{ border: '1px solid #ccc', padding: '24px', borderRadius: '8px', marginBottom: '24px' }}>
-              <h2 style={{ color: '#333', marginBottom: '20px', fontSize: '20px' }}>Payment Information</h2>
-              <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', color: '#495057', marginBottom: '4px' }}>Card Number</label>
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                padding: '32px',
+                borderRadius: '16px',
+                marginBottom: '24px',
+                boxShadow: '0 4px 12px rgba(26, 26, 26, 0.06)',
+              }}
+            >
+              <h2
+                style={{
+                  color: '#1A1A1A',
+                  marginBottom: '24px',
+                  fontSize: '18px',
+                  fontWeight: '600',
+                  letterSpacing: '-0.2px',
+                }}
+              >
+                Payment Information
+              </h2>
+              <div style={{ marginBottom: '20px' }}>
+                <label style={labelStyle}>Card Number</label>
                 <input
                   type="text"
                   name="cardNumber"
@@ -106,12 +170,12 @@ export function CheckoutPage() {
                   onChange={handleInputChange}
                   placeholder="1234 5678 9012 3456"
                   required
-                  style={{ width: '100%', padding: '10px', border: '1px solid #ced4da', borderRadius: '4px', backgroundColor: 'white', color: '#495057' }}
+                  style={inputStyle}
                 />
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', color: '#495057', marginBottom: '4px' }}>Expiry Date</label>
+                  <label style={labelStyle}>Expiry Date</label>
                   <input
                     type="text"
                     name="expiry"
@@ -119,11 +183,11 @@ export function CheckoutPage() {
                     onChange={handleInputChange}
                     placeholder="MM/YY"
                     required
-                    style={{ width: '100%', padding: '10px', border: '1px solid #ced4da', borderRadius: '4px', backgroundColor: 'white', color: '#495057' }}
+                    style={inputStyle}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', color: '#495057', marginBottom: '4px' }}>CVV</label>
+                  <label style={labelStyle}>CVV</label>
                   <input
                     type="text"
                     name="cvv"
@@ -131,7 +195,7 @@ export function CheckoutPage() {
                     onChange={handleInputChange}
                     placeholder="123"
                     required
-                    style={{ width: '100%', padding: '10px', border: '1px solid #ced4da', borderRadius: '4px', backgroundColor: 'white', color: '#495057' }}
+                    style={inputStyle}
                   />
                 </div>
               </div>
@@ -139,38 +203,100 @@ export function CheckoutPage() {
             <button
               type="submit"
               style={{
-                backgroundColor: '#198754',
+                backgroundColor: '#E07A5F',
                 color: 'white',
                 border: 'none',
-                padding: '16px 32px',
-                borderRadius: '4px',
-                fontSize: '18px',
+                padding: '18px 32px',
+                borderRadius: '8px',
+                fontSize: '16px',
+                fontWeight: '600',
                 width: '100%',
+                letterSpacing: '0.3px',
               }}
             >
               Place Order
             </button>
           </form>
-          <div style={{ border: '1px solid #ccc', padding: '24px', borderRadius: '8px', height: 'fit-content' }}>
-            <h2 style={{ color: '#333', marginBottom: '20px', fontSize: '20px' }}>Order Summary</h2>
+          <div
+            style={{
+              backgroundColor: '#FFFFFF',
+              padding: '28px',
+              borderRadius: '16px',
+              height: 'fit-content',
+              boxShadow: '0 4px 12px rgba(26, 26, 26, 0.06)',
+              position: 'sticky',
+              top: '120px',
+            }}
+          >
+            <h2
+              style={{
+                color: '#1A1A1A',
+                marginBottom: '24px',
+                fontSize: '18px',
+                fontWeight: '600',
+                letterSpacing: '-0.2px',
+              }}
+            >
+              Order Summary
+            </h2>
             {items.map((item) => (
-              <div key={item.product.id} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', color: '#495057' }}>
-                <span>{item.product.name} × {item.quantity}</span>
-                <span>${(item.product.price * item.quantity).toFixed(2)}</span>
+              <div
+                key={item.product.id}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  marginBottom: '16px',
+                  color: '#6B6B6B',
+                  fontSize: '14px',
+                }}
+              >
+                <span>
+                  {item.product.name} × {item.quantity}
+                </span>
+                <span style={{ color: '#1A1A1A', fontWeight: '500' }}>
+                  ${(item.product.price * item.quantity).toFixed(2)}
+                </span>
               </div>
             ))}
-            <div style={{ borderTop: '1px solid #ccc', marginTop: '16px', paddingTop: '16px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', color: '#495057' }}>
+            <div style={{ borderTop: '1px solid #F0EEEB', marginTop: '20px', paddingTop: '20px' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  marginBottom: '12px',
+                  color: '#6B6B6B',
+                  fontSize: '14px',
+                }}
+              >
                 <span>Subtotal</span>
-                <span>${totalPrice.toFixed(2)}</span>
+                <span style={{ color: '#1A1A1A' }}>${totalPrice.toFixed(2)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', color: '#495057' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  marginBottom: '12px',
+                  color: '#6B6B6B',
+                  fontSize: '14px',
+                }}
+              >
                 <span>Tax (8%)</span>
-                <span>${tax.toFixed(2)}</span>
+                <span style={{ color: '#1A1A1A' }}>${tax.toFixed(2)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', fontSize: '18px', color: '#333' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  fontWeight: '600',
+                  fontSize: '18px',
+                  color: '#1A1A1A',
+                  paddingTop: '12px',
+                  borderTop: '1px solid #F0EEEB',
+                  marginTop: '12px',
+                }}
+              >
                 <span>Total</span>
-                <span>${total.toFixed(2)}</span>
+                <span style={{ color: '#E07A5F', fontWeight: '700' }}>${total.toFixed(2)}</span>
               </div>
             </div>
           </div>
@@ -185,7 +311,7 @@ export function CheckoutPage() {
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            backgroundColor: 'rgba(26, 26, 26, 0.4)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -194,29 +320,53 @@ export function CheckoutPage() {
         >
           <div
             style={{
-              backgroundColor: '#ffffff',
-              color: '#212529',
-              border: '1px solid #dee2e6',
-              boxShadow: '0 10px 25px rgba(0, 0, 0, 0.2)',
-              padding: '40px',
-              borderRadius: '8px',
+              backgroundColor: '#FFFFFF',
+              boxShadow: '0 16px 48px rgba(26, 26, 26, 0.15)',
+              padding: '48px',
+              borderRadius: '20px',
               textAlign: 'center',
-              maxWidth: '400px',
+              maxWidth: '420px',
+              animation: 'slideUp 0.3s ease-out',
             }}
           >
-            <h2 style={{ color: '#198754', marginBottom: '16px' }}>Order Confirmed!</h2>
-            <p style={{ color: '#495057', marginBottom: '24px' }}>
+            <div
+              style={{
+                width: '64px',
+                height: '64px',
+                backgroundColor: '#E8F5E9',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 24px',
+              }}
+            >
+              <span style={{ color: '#4A7C59', fontSize: '32px' }}>✓</span>
+            </div>
+            <h2
+              style={{
+                fontFamily: '"Playfair Display", Georgia, serif',
+                color: '#1A1A1A',
+                marginBottom: '12px',
+                fontSize: '28px',
+                fontWeight: '600',
+              }}
+            >
+              Order Confirmed!
+            </h2>
+            <p style={{ color: '#6B6B6B', marginBottom: '32px', fontSize: '16px', lineHeight: '1.6' }}>
               Thank you for your purchase. Your order has been placed successfully.
             </p>
             <button
               onClick={handleConfirmationClose}
               style={{
-                backgroundColor: '#0d6efd',
+                backgroundColor: '#E07A5F',
                 color: 'white',
                 border: 'none',
-                padding: '12px 24px',
-                borderRadius: '4px',
-                fontSize: '16px',
+                padding: '14px 32px',
+                borderRadius: '8px',
+                fontSize: '15px',
+                fontWeight: '600',
               }}
             >
               Continue Shopping

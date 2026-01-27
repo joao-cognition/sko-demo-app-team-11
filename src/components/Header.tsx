@@ -12,61 +12,71 @@ export function Header() {
   return (
     <header
       style={{
-        backgroundColor: '#ffffff',
-        borderBottom: '1px solid #e0e0e0',
-        padding: '16px 24px',
+        backgroundColor: '#FFFFFF',
+        borderBottom: '1px solid #E8E6E3',
+        padding: '20px 32px',
         position: 'sticky',
         top: 0,
         zIndex: 100,
+        boxShadow: '0 1px 3px rgba(26, 26, 26, 0.04)',
       }}
     >
       <nav
         style={{
-          backgroundColor: 'white',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          maxWidth: '1200px',
+          maxWidth: '1280px',
           margin: '0 auto',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '48px' }}>
           <Link
             to="/"
             style={{
-              color: '#333333',
-              fontSize: '24px',
-              fontWeight: 'bold',
+              color: '#1A1A1A',
+              fontSize: '26px',
+              fontWeight: '600',
+              fontFamily: '"Playfair Display", Georgia, serif',
+              letterSpacing: '-0.5px',
             }}
           >
             SKO Shop
           </Link>
-          <div style={{ display: 'flex', gap: '16px' }}>
+          <div style={{ display: 'flex', gap: '32px' }}>
             {categories.map((category) => (
               <Link
                 key={category}
                 to={`/category/${encodeURIComponent(category)}`}
-                style={{ color: '#333333', fontSize: '14px' }}
+                style={{
+                  color: '#6B6B6B',
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  letterSpacing: '0.3px',
+                  position: 'relative',
+                  paddingBottom: '2px',
+                }}
               >
                 {category}
               </Link>
             ))}
           </div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
           {isAuthenticated ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
               <UserIcon />
-              <span style={{ color: '#495057' }}>{user?.email}</span>
+              <span style={{ color: '#6B6B6B', fontSize: '14px', fontWeight: '500' }}>{user?.email}</span>
               <button
                 onClick={signOut}
                 style={{
                   backgroundColor: 'transparent',
-                  border: '1px solid #6c757d',
-                  color: '#6c757d',
-                  padding: '6px 12px',
-                  borderRadius: '4px',
-                  fontSize: '14px',
+                  border: '1px solid #E8E6E3',
+                  color: '#6B6B6B',
+                  padding: '8px 16px',
+                  borderRadius: '6px',
+                  fontSize: '13px',
+                  fontWeight: '500',
                 }}
               >
                 Sign Out
@@ -76,10 +86,12 @@ export function Header() {
             <Link
               to="/signin"
               style={{
-                color: '#333333',
+                color: '#1A1A1A',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
+                fontSize: '14px',
+                fontWeight: '500',
               }}
             >
               <UserIcon />
@@ -89,7 +101,7 @@ export function Header() {
           <Link
             to="/cart"
             style={{
-              color: '#333333',
+              color: '#1A1A1A',
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
@@ -100,15 +112,15 @@ export function Header() {
             {totalItems > 0 && (
               <span
                 style={{
-                  backgroundColor: 'rgb(220, 53, 69)',
+                  backgroundColor: '#E07A5F',
                   color: 'white',
-                  fontSize: '12px',
-                  fontWeight: 'bold',
-                  padding: '2px 6px',
+                  fontSize: '11px',
+                  fontWeight: '600',
+                  padding: '2px 7px',
                   borderRadius: '10px',
                   position: 'absolute',
-                  top: '-8px',
-                  right: '-8px',
+                  top: '-10px',
+                  right: '-10px',
                   minWidth: '20px',
                   textAlign: 'center',
                 }}

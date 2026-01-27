@@ -21,16 +21,35 @@ export function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div style={{ backgroundColor: 'rgb(255, 255, 255)', minHeight: '100vh', padding: '24px' }}>
-        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <h1 style={{ color: 'rgb(0, 0, 0)', marginBottom: '24px' }}>Shopping Cart</h1>
-          <div style={{ textAlign: 'center', padding: '60px', color: '#6c757d' }}>
-            <p style={{ fontSize: '18px', marginBottom: '24px' }}>Your cart is empty</p>
+      <div style={{ backgroundColor: '#FAF9F7', minHeight: '100vh', padding: '40px 32px' }}>
+        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+          <h1
+            style={{
+              fontFamily: '"Playfair Display", Georgia, serif',
+              color: '#1A1A1A',
+              marginBottom: '32px',
+              fontSize: '36px',
+              fontWeight: '600',
+            }}
+          >
+            Shopping Cart
+          </h1>
+          <div
+            style={{
+              backgroundColor: '#FFFFFF',
+              borderRadius: '16px',
+              textAlign: 'center',
+              padding: '80px',
+              boxShadow: '0 4px 12px rgba(26, 26, 26, 0.06)',
+            }}
+          >
+            <p style={{ fontSize: '18px', marginBottom: '24px', color: '#9A9A9A' }}>Your cart is empty</p>
             <Link
               to="/"
               style={{
-                color: '#007bff',
-                fontSize: '16px',
+                color: '#E07A5F',
+                fontSize: '15px',
+                fontWeight: '600',
               }}
             >
               Continue Shopping
@@ -42,62 +61,99 @@ export function CartPage() {
   }
 
   return (
-    <div style={{ backgroundColor: 'rgb(255, 255, 255)', minHeight: '100vh', padding: '24px' }}>
-      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-          <h1 style={{ color: 'rgb(0, 0, 0)' }}>Shopping Cart</h1>
+    <div style={{ backgroundColor: '#FAF9F7', minHeight: '100vh', padding: '40px 32px' }}>
+      <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
+          <h1
+            style={{
+              fontFamily: '"Playfair Display", Georgia, serif',
+              color: '#1A1A1A',
+              fontSize: '36px',
+              fontWeight: '600',
+            }}
+          >
+            Shopping Cart
+          </h1>
           <button
             onClick={clearCart}
             style={{
               backgroundColor: 'transparent',
-              border: '1px solid #dc3545',
-              color: '#dc3545',
-              padding: '8px 16px',
-              borderRadius: '4px',
-              fontSize: '14px',
+              border: '1px solid #C44536',
+              color: '#C44536',
+              padding: '10px 20px',
+              borderRadius: '6px',
+              fontSize: '13px',
+              fontWeight: '500',
             }}
           >
             Clear Cart
           </button>
         </div>
-        <div style={{ marginBottom: '24px' }}>
+        <div
+          style={{
+            backgroundColor: '#FFFFFF',
+            borderRadius: '16px',
+            overflow: 'hidden',
+            boxShadow: '0 4px 12px rgba(26, 26, 26, 0.06)',
+            marginBottom: '24px',
+          }}
+        >
           {items.map((item) => (
             <CartItem key={item.product.id} item={item} />
           ))}
         </div>
-        <div style={{ backgroundColor: '#f0f0f0', padding: '20px', borderRadius: '8px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
-            <span style={{ color: '#333' }}>Subtotal</span>
-            <span style={{ color: '#333' }}>${totalPrice.toFixed(2)}</span>
+        <div
+          style={{
+            backgroundColor: '#FFFFFF',
+            padding: '28px',
+            borderRadius: '16px',
+            boxShadow: '0 4px 12px rgba(26, 26, 26, 0.06)',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '16px' }}>
+            <span style={{ color: '#6B6B6B', fontSize: '15px' }}>Subtotal</span>
+            <span style={{ color: '#1A1A1A', fontSize: '15px', fontWeight: '500' }}>${totalPrice.toFixed(2)}</span>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
-            <span style={{ color: '#333' }}>Tax (8%)</span>
-            <span style={{ color: '#333' }}>${tax.toFixed(2)}</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '16px' }}>
+            <span style={{ color: '#6B6B6B', fontSize: '15px' }}>Tax (8%)</span>
+            <span style={{ color: '#1A1A1A', fontSize: '15px', fontWeight: '500' }}>${tax.toFixed(2)}</span>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #ccc', paddingTop: '12px', marginTop: '12px' }}>
-            <span style={{ color: '#333', fontWeight: 'bold', fontSize: '18px' }}>Total</span>
-            <span style={{ color: 'green', fontWeight: 'bold', fontSize: '18px' }}>${total.toFixed(2)}</span>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              borderTop: '1px solid #F0EEEB',
+              paddingTop: '16px',
+              marginTop: '8px',
+            }}
+          >
+            <span style={{ color: '#1A1A1A', fontWeight: '600', fontSize: '18px' }}>Total</span>
+            <span style={{ color: '#E07A5F', fontWeight: '700', fontSize: '22px' }}>${total.toFixed(2)}</span>
           </div>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '24px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '28px' }}>
           <Link
             to="/"
             style={{
-              color: '#007bff',
-              padding: '12px 24px',
+              color: '#6B6B6B',
+              padding: '12px 0',
+              fontSize: '15px',
+              fontWeight: '500',
             }}
           >
-            Continue Shopping
+            ← Continue Shopping
           </Link>
           <button
             onClick={handleCheckout}
             style={{
-              backgroundColor: '#28a745',
+              backgroundColor: '#E07A5F',
               color: 'white',
               border: 'none',
-              padding: '12px 32px',
-              borderRadius: '4px',
+              padding: '16px 40px',
+              borderRadius: '8px',
               fontSize: '16px',
+              fontWeight: '600',
+              letterSpacing: '0.3px',
             }}
           >
             Proceed to Checkout
