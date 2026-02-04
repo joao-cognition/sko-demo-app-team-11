@@ -54,10 +54,4 @@ src/
 - Checkout flow with order confirmation
 - Toast notifications
 
-## Demo Tasks
 
-### Task 1: Add Email Validation
-Add proper email validation.
-
-### Task 2: Add Dark Mode Toggle
-Implement a dark mode toggle.
